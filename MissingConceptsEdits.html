@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Missing Concepts — Backlog</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+      background: #111317; color: #e2e4e8; min-height: 100vh; padding: 48px 24px;
+    }
+    .page { max-width: 900px; margin: 0 auto; }
+    a { color: #2297F6; }
+
+    .header { margin-bottom: 32px; }
+    .header-eyebrow {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em; color: #2297F6; margin-bottom: 12px;
+    }
+    h1 { font-size: 32px; font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 10px; }
+    .header-sub { font-size: 14px; color: #888; line-height: 1.7; max-width: 640px; }
+
+    .stats-bar {
+      display: flex; gap: 32px; margin-bottom: 32px; padding: 16px 20px;
+      background: #161820; border: 1px solid #22252d; border-radius: 10px;
+    }
+    .stat { display: flex; flex-direction: column; gap: 3px; }
+    .stat-num { font-size: 22px; font-weight: 700; color: #fff; }
+    .stat-label { font-size: 11px; color: #555; text-transform: uppercase; letter-spacing: .06em; }
+
+    h2 {
+      font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+      color: var(--accent); margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid #22252d;
+    }
+
+    details {
+      background: #161820; border: 1px solid #22252d; border-left: 3px solid var(--accent);
+      border-radius: 10px; margin-bottom: 10px;
+    }
+    details[open] { border-color: var(--accent); }
+    summary {
+      list-style: none; cursor: pointer; padding: 14px 18px;
+      display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; color: #f0f0f0;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: '▸'; color: var(--accent); font-size: 12px; transition: transform .15s; }
+    details[open] summary::before { transform: rotate(90deg); }
+    .num { font-size: 11px; color: #555; font-weight: 700; min-width: 22px; }
+    .cat {
+      margin-left: auto; font-size: 10px; padding: 2px 8px; border-radius: 20px;
+      background: #1e2130; border: 1px solid #2a2e3d; color: #999; white-space: nowrap;
+    }
+    .body { padding: 0 18px 16px 48px; font-size: 13px; color: #aaa; line-height: 1.7; }
+    .body p { margin-bottom: 10px; }
+    .body strong { color: #ddd; }
+    .body ul { padding-left: 18px; }
+    .body li + li { margin-top: 3px; }
+    .mentions { font-size: 11px; color: #555; margin-top: 10px; }
+
+    .footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid #1e2028;
+      font-size: 12px; color: #444; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <div class="header">
+      <div class="header-eyebrow"><a href="index.html" style="text-decoration:none">← Learning Hub</a> &nbsp;·&nbsp; Backlog</div>
+      <h1>Missing Concepts</h1>
+      <p class="header-sub">
+        Gaps found by auditing <a href="concepts.html">concepts.html</a> (110 concepts) against
+        <a href="app-layers.html">app-layers.html</a> and the body text. Each item below has no
+        dedicated section yet. Expand for scope, target category, and sub-topics to cover when it's written up.
+      </p>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat"><span class="stat-num">22</span><span class="stat-label">Missing</span></div>
+      <div class="stat"><span class="stat-num">8</span><span class="stat-label">High</span></div>
+      <div class="stat"><span class="stat-num">8</span><span class="stat-label">Medium</span></div>
+      <div class="stat"><span class="stat-num">6</span><span class="stat-label">Low</span></div>
+    </div>
+
+    <!-- ───────────── HIGH ───────────── -->
+    <section style="--accent:#F87171">
+      <h2>High — appears in nearly every design interview / production system</h2>
+
+      <details>
+        <summary><span class="num">01</span>Observability <span class="cat">Backend · new "Operations" category?</span></summary>
+        <div class="body">
+          <p><strong>Why:</strong> You can't run what you can't see. Every other concept assumes you know when it breaks.</p>
+          <ul>
+            <li>Three pillars: logs, metrics, traces — and why each alone is insufficient</li>
+            <li>Distributed tracing: trace/span IDs, context propagation (W3C traceparent), OpenTelemetry</li>
+            <li>SLI / SLO / SLA, error budgets</li>
+            <li>Alerting: symptom-based vs cause-based, alert fatigue</li>
+            <li>Tools: Prometheus + Grafana, Jaeger/Tempo, ELK/Loki, Datadog</li>
+          </ul>
+          <div class="mentions">Body mentions in concepts.html: tracing ×6, OpenTelemetry ×0</div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">02</span>Caching Strategies &amp; Eviction <span class="cat">Database</span></summary>
+        <div class="body">
+          <p><strong>Why:</strong> "In-Memory Caching" exists but gives each strategy one sentence. Interviewers always ask which pattern and why.</p>
+          <ul>
+            <li>Cache-aside vs read-through vs write-through vs write-behind vs write-around</li>
+            <li>Eviction: LRU, LFU, FIFO, TTL, random — and Redis' approximated LRU</li>
+            <li>Cache stampede / thundering herd: locking, request coalescing, probabilistic early expiry</li>
+            <li>Hot keys, cache penetration (negative caching), consistency between cache and DB</li>
+          </ul>
+          <div class="mentions">Body mentions: cache-aside ×1, write-through ×1, eviction ×0, stampede ×0</div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">03</span>Consensus, Leader Election &amp; Distributed Locks <span class="cat">Database</span></summary>
+        <div class="body">
+          <p><strong>Why:</strong> Underpins Quorum, Replication, NewSQL, Kubernetes, Kafka — all already covered, but the mechanism they rely on isn't.</p>
+          <ul>
+            <li>Raft (leader, log replication, terms) vs Paxos — intuition, not proofs</li>
+            <li>Leader election via ZooKeeper / etcd; lease-based leadership</li>
+            <li>Distributed locks: Redlock, fencing tokens, why locks + GC pauses break</li>
+            <li>Split-brain and how quorum prevents it</li>
+          </ul>
+          <div class="mentions">Body mentions: Raft ×6, Paxos ×3, distributed lock ×1 — no section</div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">04</span>Back-of-the-Envelope Estimation <span class="cat">Backend · or standalone intro page</span></summary>
+        <div class="body">
+          <p><strong>Why:</strong> The first 5 minutes of any design interview. Decides whether you need sharding at all.</p>
+          <ul>
+            <li>Latency numbers every programmer should know (L1 → disk → cross-region)</li>
+            <li>Powers of two, QPS → peak QPS, read/write ratio</li>
+            <li>Storage: records × size × retention; bandwidth; cache sizing (80/20)</li>
+            <li>Worked example: Twitter-scale timeline</li>
+          </ul>
+          <div class="mentions">Body mentions: ×0</div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">05</span>Deployment Strategies <span class="cat">Backend · Infrastructure</span></summary>
+        <div class="body">
+          <p><strong>Why:</strong> Kubernetes and Docker are covered; how you ship to them safely is not.</p>
+          <ul>
+            <li>Rolling, blue/green, canary, shadow / dark launches</li>
+            <li>Feature flags vs deploy flags; decoupling deploy from release</li>
+            <li>Rollback strategy, database migration ordering (expand/contract)</li>
+            <li>Tools: Argo Rollouts, Flagger, LaunchDarkly, Spinnaker</li>
+          </ul>
+          <div class="mentions">Body mentions: blue/green ×0, feature flag ×0, canary ×4</div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">06</span>Message Delivery Semantics &amp; Outbox Pattern <span class="cat">Backend</span></summary>
+        <div class="body">
+          <p><strong>Why:</strong> "Message Queues" exists but skips the hard part — what happens when the DB write succeeds and the publish fails.</p>
+          <ul>
+            <li>At-most-once / at-least-once / exactly-once (and why the last is mostly a lie)</li>
+            <li>Ordering guarantees, partitions, consumer groups</li>
+            <li>Dead-letter queues, poison messages, retry topics</li>
+            <li>Transactional Outbox + CDC (Debezium) to fix the dual-write problem</li>
+            <li>Idempotent consumers (link to existing Idempotency concept)</li>
+          </ul>
+          <div class="mentions">Body mentions: dead letter ×0, outbox ×0, exactly-once ×0</div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">07</span>Multi-Region &amp; Disaster Recovery <span class="cat">Database · Infrastructure</span></summary>
+        <div class="body">
+          <p><strong>Why:</strong> Replication is covered within a region; what happens when us-east-1 goes down is not.</p>
+          <ul>
+            <li>Active-active vs active-passive; pilot light, warm standby</li>
+            <li>RPO vs RTO — and what they cost</li>
+            <li>Geo-routing (DNS, Anycast — link existing), data residency</li>
+            <li>Cross-region replication lag and conflict resolution (link Multi-Leader)</li>
+            <li>Failover automation, runbooks, game days</li>
+          </ul>
+          <div class="mentions">Body mentions: disaster recovery ×0, multi-region ×0</div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">08</span>Object / Blob Storage <span class="cat">Database</span></summary>
+        <div class="body">
+          <p><strong>Why:</strong> S3 is mentioned 11 times and "Large File Uploads" touches it, but the storage class itself is never explained.</p>
+          <ul>
+            <li>Object vs block vs file storage — when each</li>
+            <li>Flat namespace, immutability, versioning, lifecycle tiers (hot/cold/archive)</li>
+            <li>Pre-signed URLs, multipart upload, CDN origin</li>
+            <li>Consistency model (S3 strong read-after-write since 2020), durability "11 nines"</li>
+            <li>Tools: S3, GCS, Azure Blob, MinIO</li>
+          </ul>
+          <div class="mentions">Body mentions: S3 ×11, object storage ×3 — no section</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ───────────── MEDIUM ───────────── -->
+    <section style="--accent:#FBBF24">
+      <h2>Medium — classic "design X" building blocks</h2>
+
+      <details>
+        <summary><span class="num">09</span>Unique ID Generation <span class="cat">Backend</span></summary>
+        <div class="body">
+          <ul>
+            <li>Auto-increment and why it breaks under sharding</li>
+            <li>UUID v4 vs v7, ULID — sortability and index locality</li>
+            <li>Twitter Snowflake (timestamp + machine + sequence), clock-rollback problem</li>
+            <li>Ticket servers (Flickr), pre-allocated ranges</li>
+          </ul>
+          <div class="mentions">Body mentions: Snowflake ×0</div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">10</span>Geospatial Indexing <span class="cat">Database</span></summary>
+        <div class="body">
+          <ul>
+            <li>Why lat/long B-tree indexes don't work for "nearby" queries</li>
+            <li>Geohash, Quadtree, Google S2, H3 — precision vs cell count</li>
+            <li>PostGIS, Redis GEO, Elasticsearch geo_point</li>
+            <li>Use cases: Uber driver matching, Yelp nearby search</li>
+          </ul>
+          <div class="mentions">Body mentions: geohash ×0</div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">11</span>Probabilistic Data Structures <span class="cat">Database</span></summary>
+        <div class="body">
+          <ul>
+            <li>Bloom filter — "definitely not / probably yes"; used in LSM trees (link), CDNs, spell-check</li>
+            <li>Cuckoo filter (supports delete)</li>
+            <li>HyperLogLog — cardinality (unique visitors) in 12 KB</li>
+            <li>Count-Min Sketch — top-K / heavy hitters</li>
+          </ul>
+          <div class="mentions">Body mentions: Bloom ×2, HyperLogLog ×1 — not explained</div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">12</span>Stream vs Batch Processing <span class="cat">Database</span></summary>
+        <div class="body">
+          <ul>
+            <li>Batch (Spark, Hadoop) vs stream (Flink, Kafka Streams, Spark Streaming)</li>
+            <li>Lambda vs Kappa architecture</li>
+            <li>Windowing (tumbling, sliding, session), watermarks, late data</li>
+            <li>Event time vs processing time</li>
+          </ul>
+          <div class="mentions">Partially under "Real-Time Analytics"; batch processing ×0</div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">13</span>Resilience Patterns (beyond Circuit Breaker) <span class="cat">Backend</span></summary>
+        <div class="body">
+          <ul>
+            <li>Bulkhead — isolate thread pools / connection pools per dependency</li>
+            <li>Timeouts and deadline propagation across service hops</li>
+            <li>Retry budgets, exponential backoff with jitter, retry storms</li>
+            <li>Strangler Fig for incremental migration off a monolith</li>
+            <li>Graceful degradation, fallbacks</li>
+          </ul>
+          <div class="mentions">Body mentions: bulkhead ×0, strangler ×0, retry storm ×0</div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">14</span>Two-Phase Commit (2PC) <span class="cat">Database</span></summary>
+        <div class="body">
+          <ul>
+            <li>Prepare / commit phases, coordinator role</li>
+            <li>Blocking on coordinator failure — why Saga (existing) replaced it in microservices</li>
+            <li>3PC, XA transactions, where 2PC still lives (Spanner, Postgres prepared transactions)</li>
+          </ul>
+          <div class="mentions">Body mentions: 2PC ×2, two-phase commit ×1 — not explained</div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">15</span>Time in Distributed Systems <span class="cat">Database</span></summary>
+        <div class="body">
+          <ul>
+            <li>Why wall clocks lie: NTP, skew, leap seconds, GC pauses</li>
+            <li>Lamport clocks → vector clocks → hybrid logical clocks (HLC)</li>
+            <li>TrueTime (Spanner) — bounded uncertainty</li>
+            <li>Last-writer-wins pitfalls (link Multi-Leader conflict resolution)</li>
+          </ul>
+          <div class="mentions">Body mentions: vector clock ×4, clock skew ×0</div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">16</span>Failure Detection — Heartbeats &amp; Gossip <span class="cat">Networking · Database</span></summary>
+        <div class="body">
+          <ul>
+            <li>Heartbeats, timeouts, false positives under network partition</li>
+            <li>Phi-accrual failure detector (Cassandra)</li>
+            <li>Gossip / epidemic protocols for membership (Cassandra, Consul Serf, DynamoDB)</li>
+            <li>SWIM protocol</li>
+          </ul>
+          <div class="mentions">Body mentions: heartbeat ×0, gossip ×0</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ───────────── LOW ───────────── -->
+    <section style="--accent:#34D399">
+      <h2>Low — completeness</h2>
+
+      <details>
+        <summary><span class="num">17</span>Security Hardening <span class="cat">Backend · Infrastructure</span></summary>
+        <div class="body">
+          <p>Frontend security (XSS/CSRF/CSP) and Auth are covered; the server/infra side isn't.</p>
+          <ul>
+            <li>OWASP Top 10 overview; SQL injection, SSRF, insecure deserialization</li>
+            <li>Secrets management (Vault, cloud KMS), rotation, never-in-env-vars</li>
+            <li>Encryption at rest vs in transit, envelope encryption</li>
+            <li>DDoS mitigation layers (Anycast scrubbing, WAF, rate limiting — link existing)</li>
+            <li>Principle of least privilege, IAM, network segmentation</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">18</span>Data Warehousing, Data Lake, ETL &amp; CDC <span class="cat">Database</span></summary>
+        <div class="body">
+          <ul>
+            <li>OLTP vs OLAP vs HTAP (link Column-Oriented DBs)</li>
+            <li>Data warehouse (Snowflake, BigQuery, Redshift) vs data lake (S3 + Parquet) vs lakehouse</li>
+            <li>ETL vs ELT; orchestration (Airflow, dbt)</li>
+            <li>Change Data Capture (Debezium) — also feeds Outbox (#06)</li>
+          </ul>
+          <div class="mentions">Listed in app-layers.html, never explained in concepts.html</div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">19</span>Infrastructure as Code &amp; CI/CD <span class="cat">Infrastructure</span></summary>
+        <div class="body">
+          <ul>
+            <li>Declarative vs imperative; Terraform, Pulumi, CloudFormation, Helm</li>
+            <li>State management and drift</li>
+            <li>CI vs CD vs continuous deployment; pipeline stages; GitOps (ArgoCD, Flux)</li>
+          </ul>
+          <div class="mentions">Body mentions: Terraform ×0, IaC ×0</div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">20</span>API Design Details <span class="cat">Backend</span></summary>
+        <div class="body">
+          <p>Extend the existing "REST API Design Principles" section.</p>
+          <ul>
+            <li>Versioning: URL vs header vs media type; sunset policies</li>
+            <li>Pagination: offset vs cursor/keyset — and why offset breaks at scale</li>
+            <li>Rate-limit headers, ETags / conditional requests, HATEOAS</li>
+            <li>Error format (RFC 7807 Problem Details), bulk endpoints</li>
+          </ul>
+          <div class="mentions">Body mentions: pagination ×2, API versioning ×0</div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">21</span>Schema Evolution &amp; Zero-Downtime Migrations <span class="cat">Database</span></summary>
+        <div class="body">
+          <ul>
+            <li>Expand / migrate / contract pattern</li>
+            <li>Backward- and forward-compatible changes; Avro/Protobuf schema registries</li>
+            <li>Online schema change tools (gh-ost, pt-online-schema-change), backfills</li>
+            <li>Dual-write and shadow-read during migration</li>
+          </ul>
+          <div class="mentions">Body mentions: schema migration ×1</div>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">22</span>Vector Databases &amp; Embeddings <span class="cat">Database · links to LLM section</span></summary>
+        <div class="body">
+          <ul>
+            <li>Embeddings as high-dimensional vectors; cosine vs dot-product similarity</li>
+            <li>ANN indexes: HNSW, IVF, PQ — recall vs latency</li>
+            <li>pgvector vs dedicated (Pinecone, Qdrant, Milvus, Weaviate)</li>
+            <li>Role in RAG (link <a href="../LLM/rag-langchain.html">LLM / RAG</a>)</li>
+          </ul>
+          <div class="mentions">Body mentions: vector database ×0, embedding ×2</div>
+        </div>
+      </details>
+    </section>
+
+    <div class="footer">
+      Housekeeping: "Virtualization &amp; Containerization" and "Docker &amp; Containerisation" in concepts.html overlap — consider merging.
+    </div>
+  </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Missing Concepts — Backlog</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+      background: #111317; color: #e2e4e8; min-height: 100vh; padding: 48px 24px;
+    }
+    .page { max-width: 900px; margin: 0 auto; }
+    a { color: #2297F6; }
+
+    .header { margin-bottom: 32px; }
+    .header-eyebrow {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em; color: #2297F6; margin-bottom: 12px;
+    }
+    h1 { font-size: 32px; font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 10px; }
+    .header-sub { font-size: 14px; color: #888; line-height: 1.7; max-width: 640px; }
+
+    .stats-bar {
+      display: flex; gap: 32px; margin-bottom: 32px; padding: 16px 20px;
+      background: #161820; border: 1px solid #22252d; border-radius: 10px;
+    }
+    .stat { display: flex; flex-direction: column; gap: 3px; }
+    .stat-num { font-size: 22px; font-weight: 700; color: #fff; }
+    .stat-label { font-size: 11px; color: #555; text-transform: uppercase; letter-spacing: .06em; }
+
+    h2 {
+      font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+      color: var(--accent); margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid #22252d;
+    }
+
+    details {
+      background: #161820; border: 1px solid #22252d; border-left: 3px solid var(--accent);
+      border-radius: 10px; margin-bottom: 10px;
+    }
+    details[open] { border-color: var(--accent); }
+    summary {
+      list-style: none; cursor: pointer; padding: 14px 18px;
+      display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; color: #f0f0f0;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: '▸'; color: var(--accent); font-size: 12px; transition: transform .15s; }
+    details[open] summary::before { transform: rotate(90deg); }
+    .num { font-size: 11px; color: #555; font-weight: 700; min-width: 22px; }
+    .cat {
+      margin-left: auto; font-size: 10px; padding: 2px 8px; border-radius: 20px;
+      background: #1e2130; border: 1px solid #2a2e3d; color: #999; white-space: nowrap;
+    }
+    .body { padding: 0 18px 16px 48px; font-size: 13px; color: #aaa; line-height: 1.7; }
+    .body p { margin-bottom: 10px; }
+    .body strong { color: #ddd; }
+    .body ul { padding-left: 18px; }
+    .body li + li { margin-top: 3px; }
+    .mentions { font-size: 11px; color: #555; margin-top: 10px; }
+
+    .footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid #1e2028;
+      font-size: 12px; color: #444; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <div class="header">
+      <div class="header-eyebrow"><a href="index.html" style="text-decoration:none">← Learning Hub</a> &nbsp;·&nbsp; Backlog</div>
+      <h1>Missing Concepts</h1>
+      <p class="header-sub">
+        Gaps found by auditing <a href="concepts.html">concepts.html</a> against
+        <a href="app-layers.html">app-layers.html</a> and the body text. Every item is now written up
+        under its proper category in concepts.html (140 concepts in 6 categories). Numbers (#01–#27) are the original
+        backlog IDs; expand an entry to see what it covers and jump to the page.
+      </p>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat"><span class="stat-num">0</span><span class="stat-label">Open</span></div>
+      <div class="stat"><span class="stat-num">27</span><span class="stat-label">Backlog items delivered</span></div>
+      <div class="stat"><span class="stat-num">27</span><span class="stat-label">New pages from backlog</span></div>
+      <div class="stat"><span class="stat-num">15</span><span class="stat-label">Earlier additions</span></div>
+    </div>
+
+    <!-- ───────────── BACKEND ───────────── -->
+    <section style="--accent:#F59E0B">
+      <h2>Backend</h2>
+
+      <details>
+        <summary><span class="num">01</span>Observability <span class="cat">Backend</span></summary>
+        <div class="body">
+          <p><a href="concepts.html#backend/monitoring-observability">Monitoring, Observability &amp; API Performance Metrics</a> — three pillars, latency percentiles, throughput, error rate, availability, RED / USE, SLI-SLO-SLA, alerting.<br>
+          <a href="concepts.html#backend/distributed-tracing-log-pipelines">Distributed Tracing &amp; Log Pipelines</a> — trace/span model, W3C traceparent, OpenTelemetry, sampling, log pipeline cost, incident response.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">04</span>Back-of-the-Envelope Estimation <span class="cat">Backend</span></summary>
+        <div class="body"><p><a href="concepts.html#backend/back-of-the-envelope-estimation">Back-of-the-Envelope Estimation</a> — latency numbers, powers of two, QPS → peak QPS, storage / bandwidth / cache sizing, worked example.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">05</span>Deployment Strategies <span class="cat">Backend</span></summary>
+        <div class="body"><p><a href="concepts.html#backend/deployment-strategies">Deployment Strategies</a> — rolling, blue/green, canary, shadow launches, feature flags, rollback, expand/contract migrations.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">06</span>Message Delivery Semantics &amp; Outbox Pattern <span class="cat">Backend</span></summary>
+        <div class="body"><p><a href="concepts.html#backend/message-delivery-semantics-outbox">Message Delivery Semantics &amp; Outbox Pattern</a> — at-most / at-least / exactly-once, ordering, DLQs, transactional outbox + CDC, idempotent consumers.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">09</span>Unique ID Generation <span class="cat">Backend</span></summary>
+        <div class="body"><p><a href="concepts.html#backend/unique-id-generation">Unique ID Generation</a> — auto-increment limits, UUID v4/v7, ULID, Snowflake, clock rollback, ticket servers.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">13</span>Resilience Patterns (beyond Circuit Breaker) <span class="cat">Backend</span></summary>
+        <div class="body"><p><a href="concepts.html#backend/resilience-patterns">Resilience Patterns</a> — bulkhead, timeouts and deadlines, retry budgets / backoff with jitter, strangler fig, graceful degradation.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">17</span>Security Hardening <span class="cat">Backend</span></summary>
+        <div class="body"><p><a href="concepts.html#backend/security-hardening">Security Hardening</a> — OWASP Top 10, secrets management, encryption at rest / in transit, DDoS layers, least privilege.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">19</span>Infrastructure as Code &amp; CI/CD <span class="cat">Backend</span></summary>
+        <div class="body"><p><a href="concepts.html#backend/ci-cd-pipelines">CI/CD Pipelines</a> — CI vs CD, stages, artefacts, rollout, GitOps, DORA metrics.<br>
+        <a href="concepts.html#backend/infrastructure-as-code">Infrastructure as Code</a> — declarative vs imperative, Terraform / Pulumi / CloudFormation / Helm, state and drift.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">20</span>API Design Details <span class="cat">Backend</span></summary>
+        <div class="body"><p><a href="concepts.html#backend/api-design-details">API Design Details</a> — versioning, offset vs cursor pagination, rate-limit headers, ETags, HATEOAS, RFC 7807, bulk endpoints.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">24</span>Kafka, Pulsar &amp; RabbitMQ Internals <span class="cat">Backend</span></summary>
+        <div class="body"><p><a href="concepts.html#backend/kafka-pulsar-rabbitmq-internals">Kafka, Pulsar &amp; RabbitMQ Internals</a> — partitions / ISR / consumer groups, BookKeeper ledgers, exchanges and quorum queues, sizing.</p></div>
+      </details>
+    </section>
+
+    <!-- ───────────── DATABASE ───────────── -->
+    <section style="--accent:#8B5CF6">
+      <h2>Database</h2>
+
+      <details>
+        <summary><span class="num">02</span>Caching Strategies &amp; Eviction <span class="cat">Database</span></summary>
+        <div class="body"><p><a href="concepts.html#database/caching-strategies-eviction">Caching Strategies &amp; Eviction</a> — cache-aside / read-through / write-through / write-behind / write-around, LRU / LFU, stampedes, hot keys, consistency.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">03</span>Consensus, Leader Election &amp; Distributed Locks <span class="cat">Database</span></summary>
+        <div class="body"><p><a href="concepts.html#database/consensus-leader-election">Consensus, Leader Election &amp; Distributed Locks</a> — Raft vs Paxos, ZooKeeper / etcd, Redlock and fencing tokens, split-brain.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">07</span>Multi-Region &amp; Disaster Recovery <span class="cat">Database</span></summary>
+        <div class="body"><p><a href="concepts.html#database/multi-region-disaster-recovery">Multi-Region &amp; Disaster Recovery</a> — active-active vs active-passive, RPO / RTO, geo-routing, failover automation, game days.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">08</span>Object / Blob Storage <span class="cat">Database</span></summary>
+        <div class="body"><p><a href="concepts.html#database/object-blob-storage">Object / Blob Storage</a> — flat namespace, versioning, lifecycle tiers, pre-signed URLs, multipart, S3 consistency and durability.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">10</span>Geospatial Indexing <span class="cat">Database</span></summary>
+        <div class="body"><p><a href="concepts.html#database/geospatial-indexing">Geospatial Indexing</a> — geohash, quadtree, S2, H3, PostGIS / Redis GEO / Elasticsearch.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">11</span>Probabilistic Data Structures <span class="cat">Database</span></summary>
+        <div class="body"><p><a href="concepts.html#database/probabilistic-data-structures">Probabilistic Data Structures</a> — Bloom and cuckoo filters, HyperLogLog, Count-Min Sketch.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">12</span>Stream vs Batch Processing <span class="cat">Database</span></summary>
+        <div class="body"><p><a href="concepts.html#database/stream-vs-batch-processing">Stream vs Batch Processing</a> — Spark / Hadoop vs Flink / Kafka Streams, Lambda vs Kappa, windowing, watermarks.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">14</span>Two-Phase Commit (2PC) <span class="cat">Database</span></summary>
+        <div class="body"><p><a href="concepts.html#database/two-phase-commit">Two-Phase Commit (2PC)</a> — prepare / commit, coordinator blocking, 3PC, XA, why Saga replaced it.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">15</span>Time in Distributed Systems <span class="cat">Database</span></summary>
+        <div class="body"><p><a href="concepts.html#database/time-in-distributed-systems">Time in Distributed Systems</a> — clock skew, Lamport / vector / hybrid logical clocks, TrueTime, LWW pitfalls.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">18</span>Data Warehousing, Data Lake, ETL &amp; CDC <span class="cat">Database</span></summary>
+        <div class="body"><p><a href="concepts.html#database/data-warehouse-lake-etl-cdc">Data Warehousing, Data Lake, ETL &amp; CDC</a> — OLTP / OLAP / HTAP, warehouse vs lake vs lakehouse, ETL vs ELT, Debezium.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">21</span>Schema Evolution &amp; Zero-Downtime Migrations <span class="cat">Database</span></summary>
+        <div class="body"><p><a href="concepts.html#database/schema-evolution-migrations">Schema Evolution &amp; Zero-Downtime Migrations</a> — expand / migrate / contract, schema registries, gh-ost, dual-write.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">22</span>Vector Databases &amp; Embeddings <span class="cat">Database</span></summary>
+        <div class="body"><p><a href="concepts.html#database/vector-databases-embeddings">Vector Databases &amp; Embeddings</a> — embeddings, similarity metrics, HNSW / IVF / PQ, pgvector vs dedicated stores, RAG.</p></div>
+      </details>
+    </section>
+
+    <!-- ───────────── NETWORKING ───────────── -->
+    <section style="--accent:#10B981">
+      <h2>Networking</h2>
+
+      <details>
+        <summary><span class="num">16</span>Failure Detection — Heartbeats &amp; Gossip <span class="cat">Networking</span></summary>
+        <div class="body"><p><a href="concepts.html#networking/failure-detection-heartbeats-gossip">Failure Detection — Heartbeats &amp; Gossip</a> — heartbeats, phi-accrual, gossip membership, SWIM.</p></div>
+      </details>
+    </section>
+
+    <!-- ───────────── TESTING ───────────── -->
+    <section style="--accent:#EC4899">
+      <h2>Testing</h2>
+
+      <details>
+        <summary><span class="num">23</span>TDD &amp; BDD <span class="cat">Testing</span></summary>
+        <div class="body"><p><a href="concepts.html#testing/tdd-bdd">TDD &amp; BDD</a> — red-green-refactor, London vs Chicago schools, Gherkin / Cucumber, living documentation.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">25</span>Mutation &amp; Property-Based Testing <span class="cat">Testing</span></summary>
+        <div class="body"><p><a href="concepts.html#testing/mutation-property-based-testing">Mutation &amp; Property-Based Testing</a> — Stryker / PIT / mutmut, Hypothesis / fast-check, fuzzing.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">26</span>Flaky Tests, Test Data &amp; Environments <span class="cat">Testing</span></summary>
+        <div class="body"><p><a href="concepts.html#testing/flaky-tests-test-data-environments">Flaky Tests, Test Data &amp; Environments</a> — flakiness causes and quarantine, test data strategies, ephemeral environments, reporting.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">27</span>Accessibility &amp; Security Testing <span class="cat">Testing</span></summary>
+        <div class="body"><p><a href="concepts.html#testing/accessibility-security-testing">Accessibility &amp; Security Testing</a> — WCAG, axe-core / Pa11y, SAST / DAST / ZAP, dependency scanning, pen testing.</p></div>
+      </details>
+    </section>
+
+    <!-- ───────────── EARLIER ADDITIONS ───────────── -->
+    <section style="--accent:#60A5FA">
+      <h2>Earlier additions (from the same review)</h2>
+
+      <details>
+        <summary><span class="num">✓</span>Testing category (9 pages) <span class="cat">Testing</span></summary>
+        <div class="body">
+          <ul>
+            <li><a href="concepts.html#testing/testing-pyramid">Testing Pyramid &amp; Strategy</a> — includes a map of which test type fits which concept</li>
+            <li><a href="concepts.html#testing/unit-testing">Unit</a>, <a href="concepts.html#testing/integration-testing">Integration</a>, <a href="concepts.html#testing/contract-testing">Contract</a></li>
+            <li><a href="concepts.html#testing/e2e-ui-testing">End-to-End &amp; UI</a> — Playwright, Cypress, Selenium and Ghost Inspector as the codeless example</li>
+            <li><a href="concepts.html#testing/visual-regression-testing">Visual Regression</a>, <a href="concepts.html#testing/performance-load-testing">Performance &amp; Load</a>, <a href="concepts.html#testing/chaos-testing">Chaos</a>, <a href="concepts.html#testing/synthetic-monitoring">Synthetic Monitoring &amp; Smoke</a></li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="num">✓</span>Hub vs Switch vs Router <span class="cat">OSI Layers</span></summary>
+        <div class="body"><p><a href="concepts.html#osi-layers/hub-switch-router">Hub vs Switch vs Router</a>, linked from Layer 2 and Router.</p></div>
+      </details>
+
+      <details>
+        <summary><span class="num">✓</span>Existing pages expanded <span class="cat">Networking · Backend · Database</span></summary>
+        <div class="body">
+          <ul>
+            <li><a href="concepts.html#networking/http-versions">HTTP Versions &amp; Evolution (0.9 → 3)</a></li>
+            <li><a href="concepts.html#backend/message-queues">Message Queues</a> — RabbitMQ vs Kafka vs Pulsar comparison</li>
+            <li><a href="concepts.html#database/database-sharding">Database Sharding</a> — vertical vs horizontal partitioning, directory-based sharding</li>
+          </ul>
+          <p>Already present, unchanged: <a href="concepts.html#database/optimistic-pessimistic-locking">Optimistic &amp; Pessimistic Locking</a>, <a href="concepts.html#backend/circuit-breaker">Circuit Breaker</a>, <a href="concepts.html#osi-layers/router">Router</a>, <a href="concepts.html#networking/tcp-ip">TCP/IP</a> and the other protocol pages.</p>
+        </div>
+      </details>
+    </section>
+
+    <div class="footer">
+      Housekeeping: "Virtualization &amp; Containerization" and "Docker &amp; Containerisation" in concepts.html overlap — consider merging.
+    </div>
+  </div>
+</body>
+</html>
